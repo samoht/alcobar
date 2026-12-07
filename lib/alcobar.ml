@@ -137,14 +137,14 @@ let read chan buf off len =
       for i = off to off + len - 1 do
         Bytes.set buf i (Char.chr (Random.State.bits rand land 0xff))
       done;
-      len - off
+      len
   | Recording (rand, record) ->
       for i = off to off + len - 1 do
         let c = Char.chr (Random.State.bits rand land 0xff) in
         Bytes.set buf i c;
         Buffer.add_char record c
       done;
-      len - off
+      len
   | Fd ch -> Unix.read ch buf off len
 
 let refill src =

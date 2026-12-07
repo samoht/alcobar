@@ -1,3 +1,9 @@
+## Unreleased
+
+- Fix random runs and `--gen-corpus` for draws that refill the input buffer
+  while more than half of it is unread: such inputs were rejected as a
+  premature end of file, or the draw looped forever (#22, @samoht)
+
 ## v0.5.0 (12/11/2026)
 
 - Run properties on Windows: the per-iteration `--timeout` is a SIGALRM, which

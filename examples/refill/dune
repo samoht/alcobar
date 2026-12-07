@@ -1,0 +1,25 @@
+(executable
+ (name fuzz)
+ (libraries alcobar))
+
+; A random run refills the buffer with 128 octets still in it. Before the
+; refill counted what it read, it read nothing, every input was discarded and
+; the run failed.
+
+(rule
+ (alias runtest)
+ (deps fuzz.exe)
+ (action
+  (with-outputs-to
+   random.output
+   (run %{exe:fuzz.exe} -r 20))))
+
+; --gen-corpus draws through the same refill, then records each seed.
+
+(rule
+ (alias runtest)
+ (deps fuzz.exe)
+ (action
+  (with-outputs-to
+   corpus.output
+   (run %{exe:fuzz.exe} --gen-corpus corpus))))

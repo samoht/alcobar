@@ -1,4 +1,4 @@
-## Unreleased
+## v0.5.1 (07/12/2026)
 
 - Fix random runs and `--gen-corpus` for draws that refill the input buffer
   while more than half of it is unread: such inputs were rejected as a
